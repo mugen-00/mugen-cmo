@@ -1,0 +1,27 @@
+.env
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.venv/
+.ruff_cache/
+.pytest_cache/
+
+# Your data stays yours: nothing personal is tracked by default.
+data/*.db
+data/interview_state.json
+data/taste_ledger.jsonl
+data/video/
+data/analytics/*
+!data/analytics/.gitkeep
+data/intel/*
+!data/intel/.gitkeep
+data/competitors/*
+!data/competitors/.gitkeep
+data/inbox/*
+!data/inbox/.gitkeep
+drafts/x/*
+!drafts/x/.gitkeep
+drafts/linkedin/*
+!drafts/linkedin/.gitkeep

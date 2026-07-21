@@ -1,0 +1,10 @@
+skills:
+- name: seo-audit
+  description: Score a draft against SEO, AEO, and GEO criteria. Use when reviewing
+    a piece of content before publish, or auditing an existing live page. Outputs
+    a scorecard with specific fixes.
+- name: seo-write
+  description: "Draft content optimized for SEO, AEO (answer engines / featured snippets),\
+    \ and GEO (AI search engines like Perplexity, ChatGPT Search, Gemini). Use when\
+    \ generating any new content asset \u2014 blog post, landing page, product page,\
+    \ FAQ."

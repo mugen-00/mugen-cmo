@@ -1,0 +1,5 @@
+# X handles the reply engine drafts replies to, one per line, @ optional.
+# Pick accounts your buyers actually read, not just big accounts in your niche.
+# These two are examples; replace them with your own targets.
+# @levelsio
+# @thepatwalls

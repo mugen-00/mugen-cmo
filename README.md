@@ -1,0 +1,108 @@
+# mugen-cmo
+
+A fractional CMO that runs in your terminal and learns your taste.
+
+It interviews you daily for real opinions, drafts X and LinkedIn posts in your
+voice from things you actually said, judges every draft against a hard
+editorial rubric, and predicts which drafts you'd kill before you even read
+them. It never posts anything. You stay the editor; it does everything else.
+
+The code is the same for everyone. What makes the output yours is the brain:
+a folder of plain markdown files holding your facts, your voice, and your
+recorded verdicts. The tool ships with a demo founder installed so it works
+the minute you clone it.
+
+## Install
+
+```
+git clone https://github.com/mugen-00/mugen-cmo.git
+cd mugen-cmo
+python3 -m venv .venv && .venv/bin/pip install -e .
+cp .env.example .env   # add your Anthropic API key
+```
+
+Or with uv: `uv venv && uv pip install -e .`
+
+You need an Anthropic API key from https://console.anthropic.com. Every model
+call runs on your key, from your machine. A typical draft or review costs a
+few cents; there is no server, no account, and no telemetry.
+
+## First five minutes
+
+```
+mugen-cmo review knowledge/style-examples/linkedin/med-long.md   # watch the editor judge
+mugen-cmo taste predict <any draft.md>                           # watch the taste sim call it
+mugen-cmo chat                                                   # talk strategy with the CMO
+mugen-cmo init                                                   # replace the demo brain with yours
+```
+
+Everything works out of the box on the demo founder (a fictional solo founder
+named Alex Rivera). `init` asks you ten questions and rewrites the brain files
+with your answers; no API key needed for that step.
+
+## The taste engine
+
+Most content tools optimize for "good". This one optimizes for *what you would
+ship*. `taste predict` guesses the verdict you'd give a draft (KEEP / EDIT /
+KILL); `taste record` logs the verdict you actually gave. Every recorded call
+becomes a labeled example in your corpus, and `taste score` shows the hit rate
+climbing as the sim converges on your taste.
+
+```
+mugen-cmo taste predict drafts/x/pov-2026-07-20.md
+mugen-cmo taste record <id> --verdict kill --reason "guru-generic closer"
+mugen-cmo taste score
+```
+
+With zero recorded verdicts it predicts from the base rules in
+`knowledge/mugen-taste.md` and says so. Record about ten real calls and it
+starts sounding like you. Your verdict history lives in
+`data/taste_ledger.jsonl`, is gitignored, and never leaves your machine.
+
+## What else is in the box
+
+| Command | What it does |
+|---|---|
+| `chat` | Interactive strategy session with the CMO agent |
+| `interview` | Daily founder POV capture; your answers become writer material |
+| `pov-draft` | Turns your best answer of the day into an X post draft |
+| `kill-draft` | Turns a logged build receipt into a LinkedIn post draft |
+| `replies` | Drafts X replies to accounts your buyers read |
+| `review` | Judges any draft against the editorial rubric (APPROVE/REVISE/REJECT) |
+| `metrics` | Imports your X analytics CSVs and learns what works on YOUR account |
+| `ingest` / `ingest-competitor` | Feeds market intel and competitor teardowns into the knowledge base |
+| `digest` / `simulate` / `evaluate` | Weekly synthesis, strategic simulations, self-evaluation |
+| `telegram` | Runs the whole loop through a Telegram bot instead of the terminal |
+
+Drafts land in `drafts/`. Nothing is ever posted anywhere by the tool, by
+design: it has no access to your accounts.
+
+## The brain
+
+```
+knowledge/canonical-facts.md              the only facts drafts may claim about you
+knowledge/mugen-taste.md                  your taste rules + learned verdicts
+knowledge/style-examples/linkedin/        structure templates for the LinkedIn writer
+prompts/cmo_rubric.md                     the editorial rubric every draft is judged by
+prompts/style_guide.md                    the house style rules (the AI-tell blacklist)
+```
+
+All plain markdown. Edit freely; the files are the product. The editor treats
+`canonical-facts.md` as a hard boundary, so the writers cannot invent
+biography, clients, or numbers you don't have.
+
+## Optional pieces
+
+- **Telegram**: `pip install -e ".[telegram]"`, set `TELEGRAM_BOT_TOKEN`, run
+  `mugen-cmo telegram`. The daily interview can then run over chat.
+- **Voice memos**: `pip install -e ".[voice]"` for local whisper transcription
+  of spoken interview answers.
+- **Video**: `video plan` outputs full scripts and shot lists in dry-run mode
+  with no extra keys.
+
+Paths are configurable through environment variables (see `cmo/config.py`);
+data lives in `data/`, which is gitignored apart from the demo seeds.
+
+## License
+
+MIT
