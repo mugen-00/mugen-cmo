@@ -18,10 +18,10 @@ You can also just edit them by hand; they are plain markdown.
 
 ## Files
 
-- `canonical-facts.md` — the only facts drafts may claim about you. The editor
+- `canonical-facts.md`: the only facts drafts may claim about you. The editor
   rejects any draft that invents biography. Keep it small and true.
-- `mugen-taste.md` — the taste sim's corpus: your hard rules plus every
+- `mugen-taste.md`: the taste sim's corpus: your hard rules plus every
   KEEP/EDIT/KILL verdict you record with `mugen-cmo taste record`. It starts
   with sane base rules and becomes yours as you review.
-- `style-examples/linkedin/med-long.md` — structure templates the LinkedIn
+- `style-examples/linkedin/med-long.md`: structure templates the LinkedIn
   writer matches (cadence and shape, never text).

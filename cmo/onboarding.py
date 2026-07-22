@@ -47,12 +47,12 @@ volatile: re-verify before building a draft on it.
 """
 
 STYLE_HEADER = """\
-# Med-Long Form — LinkedIn Structure Templates
+# Med-Long Form: LinkedIn Structure Templates
 
 **Platform: LinkedIn ONLY.** X has its own format and its own voice.
 
 The founder's own posts, used as voice + structure templates when drafting
-LinkedIn content. Match the cadence and structure — do not copy text.
+LinkedIn content. Match the cadence and structure; do not copy text.
 """
 
 
@@ -177,7 +177,7 @@ def _append_taste_rules(settings: Settings, kill_rules: str) -> None:
         text = settings.taste_corpus_path.read_text(encoding="utf-8")
     except OSError:
         text = (
-            "# Taste — verdict simulation corpus\n\n## Hard rules "
+            "# Taste: verdict simulation corpus\n\n## Hard rules "
             "(violations get killed on sight)\n\n"
             f"{marker} (labeled history)\n\n"
             "## Learned examples (auto-appended by `mugen-cmo taste record`)\n"

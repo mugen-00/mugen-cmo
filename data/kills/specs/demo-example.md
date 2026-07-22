@@ -1,4 +1,4 @@
-# demo-example — sample kill spec
+# demo-example: sample kill spec
 
 DEMO DATA: this is a sample so `mugen-cmo kill-draft demo-example` runs out of
 the box. A "kill" is a build receipt: you rebuilt or replaced a known tool, and

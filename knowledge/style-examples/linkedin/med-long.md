@@ -1,11 +1,11 @@
-# Med-Long Form — LinkedIn Structure Templates
+# Med-Long Form: LinkedIn Structure Templates
 
 **Platform: LinkedIn ONLY.** X has its own format and its own voice.
 
 LinkedIn skews medium-to-long form. Use these as voice + structure templates
 when drafting LinkedIn content: narrative context, news-peg or receipt
 openers, business-leader framing, generous line breaks, and a closing reframe
-that puts the decision on the reader. Match the cadence and structure — do
+that puts the decision on the reader. Match the cadence and structure; do
 not copy text.
 
 These examples are written for the demo founder (Alex Rivera / Driftline,

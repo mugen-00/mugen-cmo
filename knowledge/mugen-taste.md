@@ -1,4 +1,4 @@
-# Taste — verdict simulation corpus
+# Taste: verdict simulation corpus
 
 The taste sim predicts the verdict the FOUNDER would give a draft (KEEP /
 EDIT / KILL), not whether the draft passes the editorial rubric. Rubric review
@@ -12,9 +12,9 @@ judge; delete any that are not you.
 ## Hard rules (violations get killed on sight)
 
 - no em dashes anywhere, no emojis unless the post genuinely calls for one
-- no clean "moral" closers — a neat aphorism at the end reads as AI and dies
+- no clean "moral" closers: a neat aphorism at the end reads as AI and dies
 - no guru-generic lines that could sit on any motivational account
-- no fabricated experience — if the founder didn't live it, it doesn't ship
+- no fabricated experience: if the founder didn't live it, it doesn't ship
 - no dramatic short-sentence stacking for drama
 - hooks: fast and tight, usually leading with a number or a claim
 - receipts over theses: a post that only argues loses to a post that shows
