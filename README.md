@@ -70,6 +70,7 @@ starts sounding like you. Your verdict history lives in
 | `replies` | Drafts X replies to accounts your buyers read |
 | `review` | Judges any draft against the editorial rubric (APPROVE/REVISE/REJECT) |
 | `metrics` | Imports your X analytics CSVs and learns what works on YOUR account |
+| `dashboard` | One-page local HTML dashboard: KB growth, reply volume vs target, top posts, taste hit rate. No API calls, nothing leaves your machine |
 | `ingest` / `ingest-competitor` | Feeds market intel and competitor teardowns into the knowledge base |
 | `digest` / `simulate` / `evaluate` | Weekly synthesis, strategic simulations, self-evaluation |
 | `telegram` | Runs the whole loop through a Telegram bot instead of the terminal |

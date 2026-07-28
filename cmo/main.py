@@ -423,6 +423,24 @@ def taste(action, target, verdict, reason, edit_note):
 
 
 @cli.command()
+@click.option("--output", "output_path", default=None,
+              help="Where to write the HTML (default: data/dashboard.html)")
+@click.option("--days", default=30, type=int,
+              help="How many days of history to chart (default: 30)")
+@click.option("--no-open", is_flag=True, help="Write the file without opening a browser")
+def dashboard(output_path, days, no_open):
+    """Generate a local HTML dashboard from the KB, post metrics, and ledgers.
+
+    Reads only local data -- no API calls, nothing leaves the machine.
+    """
+    from cmo.dashboard.engine import DashboardEngine
+
+    path = DashboardEngine(settings).run(output=output_path, days=days,
+                                         open_browser=not no_open)
+    click.echo(f"Dashboard -> {path}")
+
+
+@cli.command()
 @click.argument("path", type=click.Path(exists=True))
 @click.option("--platform", type=click.Choice(["x", "linkedin", "seo", "email"]),
               default="x", help="Which platform checks to apply")
