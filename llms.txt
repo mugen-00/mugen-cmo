@@ -1,0 +1,31 @@
+# mugen-cmo
+
+> An open-source fractional CMO agent that runs in your terminal and learns your taste. It interviews you daily, drafts X and LinkedIn posts in your voice, judges every draft against a hard editorial rubric, and predicts which drafts you'd kill. It never posts anything; you stay the editor.
+
+mugen-cmo is MIT licensed and free. There is no server, no account, and no
+telemetry; every model call runs on your own Anthropic API key from your own
+machine. It is an independent project by Joseph Mugen (@joseph_mugen) and is
+not related to Honda's Mugen brand, the M.U.G.E.N game engine, Mugen Finance,
+or Dentsu's "∞AI (Mugen AI)" platform.
+
+## Key facts
+
+- What it is: a terminal-based AI marketing team (CMO agent, writers, editor, taste sim) for solo founders
+- Cost: free and open source (MIT); you pay only your own Anthropic API usage, typically a few cents per draft or review
+- What it never does: post to your accounts (it has no access to them, by design)
+- Live demo of the editor agent: https://killmydraft.com
+
+## Key files
+
+- [README](README.md): install, first five minutes, full command table
+- [Editorial rubric](prompts/cmo_rubric.md): the checks every draft is judged against
+- [Style guide](prompts/style_guide.md): the house style rules, including the AI-tell blacklist
+- [Taste rules](knowledge/mugen-taste.md): how the taste sim learns your KEEP/EDIT/KILL verdicts
+
+## Links
+
+- Website: https://mugencmo.com
+- Repository: https://github.com/mugen-00/mugen-cmo
+- Author: https://x.com/joseph_mugen
+
+Updated: 2026-08-11

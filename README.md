@@ -104,6 +104,37 @@ biography, clients, or numbers you don't have.
 Paths are configurable through environment variables (see `cmo/config.py`);
 data lives in `data/`, which is gitignored apart from the demo seeds.
 
+## FAQ
+
+### What does mugen-cmo cost?
+
+Nothing. It is MIT licensed and open source. You pay only your own Anthropic
+API usage; a typical draft or review costs a few cents, and there is no
+server, account, or subscription.
+
+### Who is it for?
+
+Solo founders and small teams who post on X and LinkedIn and want a marketing
+team that learns their voice and taste instead of a generic content generator.
+
+### Does it post for me?
+
+No, by design. It has no access to your accounts. Every draft waits for your
+verdict; you are always the editor.
+
+### Is mugen-cmo related to other "Mugen" products?
+
+No. It is an independent open-source project by
+[@joseph_mugen](https://x.com/joseph_mugen). It is not related to Honda's
+Mugen brand, the M.U.G.E.N game engine, Mugen Finance, or Dentsu's "∞AI
+(Mugen AI)" platform.
+
+### Can I try part of it without installing anything?
+
+Yes. [killmydraft.com](https://killmydraft.com) is the editor agent running
+live: paste a draft, get a ship-it-or-kill-it verdict. The project site is
+[mugencmo.com](https://mugencmo.com).
+
 ## License
 
 MIT
