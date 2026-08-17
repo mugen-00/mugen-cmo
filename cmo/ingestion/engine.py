@@ -7,14 +7,13 @@ extracts strategic insights via LLM, and stores them in the KB.
 import json
 import re
 from datetime import date, datetime, timedelta, timezone
-from pathlib import Path
 
-from cmo.config import Settings
+from cmo.config import PROJECT_ROOT, Settings
 from cmo.knowledge.base import KnowledgeBase
 from cmo.model.base import ModelProvider
 
 
-DEFAULT_INTEL_DIR = Path(__file__).resolve().parents[2] / "data" / "intel"
+DEFAULT_INTEL_DIR = PROJECT_ROOT / "data" / "intel"
 
 PARSE_PROMPT = """\
 You are a fractional CMO analyst. Parse this raw intel report into structured strategic insights.

@@ -3,7 +3,11 @@ from pathlib import Path
 from dotenv import load_dotenv
 from pydantic_settings import BaseSettings
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+from cmo.workspace import resolve_project_root
+
+# See cmo/workspace.py for how this is chosen (env var, source checkout,
+# current dir, or ~/.mugen-cmo).
+PROJECT_ROOT = resolve_project_root()
 load_dotenv(PROJECT_ROOT / ".env")
 
 

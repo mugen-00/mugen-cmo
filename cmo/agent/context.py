@@ -1,5 +1,3 @@
-from pathlib import Path
-
 from cmo.skills.engine import SkillEngine
 
 SYSTEM_PROMPT = """\
@@ -110,7 +108,9 @@ class ContextBuilder:
 
     def _load_knowledge_base(self) -> str:
         """Load knowledge base summaries for context injection."""
-        kb_path = Path(__file__).resolve().parent.parent.parent / "knowledge"
+        from cmo.config import settings
+
+        kb_path = settings.kb_dir
         if not kb_path.exists():
             return "No knowledge base entries yet. Build intelligence through engagements and simulations."
         entries = []

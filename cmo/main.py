@@ -20,7 +20,7 @@ def _build_agent():
     from cmo.tools.web import WebFetchTool
 
     if not settings.anthropic_api_key:
-        raise SystemExit("Error: ANTHROPIC_API_KEY not set. Add it to .env")
+        raise SystemExit(f"Error: ANTHROPIC_API_KEY not set. Add it to {settings.project_root / '.env'}")
 
     provider = AnthropicProvider(
         api_key=settings.anthropic_api_key,
@@ -59,6 +59,22 @@ def _build_agent():
 @click.group()
 def cli():
     """mugen-cmo -- Fractional CMO strategic reasoning engine."""
+    from cmo.workspace import ensure_workspace
+
+    written = ensure_workspace(settings.project_root)
+    if written:
+        click.echo(
+            f"Set up a fresh workspace at {settings.project_root} with the demo founder "
+            f"({len(written)} files). Put ANTHROPIC_API_KEY in {settings.project_root / '.env'} "
+            "and run `mugen-cmo init` to make the brain yours.",
+            err=True,
+        )
+
+
+@cli.command()
+def home():
+    """Print the workspace path (brain, prompts, data, drafts live here)."""
+    click.echo(str(settings.project_root))
 
 
 @cli.command()

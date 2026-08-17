@@ -12,12 +12,12 @@ import json
 import re
 from pathlib import Path
 
-from cmo.config import Settings
+from cmo.config import PROJECT_ROOT, Settings
 from cmo.knowledge.base import KnowledgeBase
 from cmo.model.base import ModelProvider
 
 
-DEFAULT_COMPETITOR_DIR = Path(__file__).resolve().parents[2] / "data" / "competitors"
+DEFAULT_COMPETITOR_DIR = PROJECT_ROOT / "data" / "competitors"
 
 PARSE_PROMPT = """\
 You are a fractional CMO reverse-engineering a competitor's content so a

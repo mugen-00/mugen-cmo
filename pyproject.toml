@@ -5,9 +5,24 @@ build-backend = "hatchling.build"
 [project]
 name = "mugen-cmo"
 version = "0.1.0"
-description = "Fractional CMO agent: a strategic marketing engine that learns its founder's taste"
+description = "A fractional CMO that runs in your terminal and learns your taste"
+readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["marketing", "cmo", "agent", "claude", "content", "founder", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business",
+]
 dependencies = [
     "anthropic>=0.80",
     "click>=8.0",
@@ -24,8 +39,27 @@ telegram = ["python-telegram-bot>=21.0"]
 voice = ["faster-whisper>=1.0"]
 dev = ["pytest>=8.0", "ruff>=0.8"]
 
+[project.urls]
+Homepage = "https://github.com/mugen-00/mugen-cmo"
+Repository = "https://github.com/mugen-00/mugen-cmo"
+Issues = "https://github.com/mugen-00/mugen-cmo/issues"
+
 [tool.hatch.build.targets.wheel]
 packages = ["cmo"]
+
+# The demo founder ships inside the wheel so `uvx mugen-cmo` works from an
+# empty directory. Only tracked demo files are listed; nothing under data/
+# that could hold a real ledger or database is ever included.
+[tool.hatch.build.targets.wheel.force-include]
+"knowledge" = "cmo/_seed/knowledge"
+"prompts" = "cmo/_seed/prompts"
+"skills" = "cmo/_seed/skills"
+"data/reply_targets.txt" = "cmo/_seed/data/reply_targets.txt"
+"data/kills/specs/demo-example.md" = "cmo/_seed/data/kills/specs/demo-example.md"
+".env.example" = "cmo/_seed/.env.example"
+
+[tool.hatch.build.targets.sdist]
+include = ["cmo", "knowledge", "prompts", "skills", "data/reply_targets.txt", "data/kills/specs/demo-example.md", ".env.example", "README.md", "LICENSE", "pyproject.toml", "tests"]
 
 [project.scripts]
 mugen-cmo = "cmo.main:cli"
