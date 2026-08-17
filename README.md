@@ -10,26 +10,38 @@ them. It never posts anything. You stay the editor; it does everything else.
 The code is the same for everyone. What makes the output yours is the brain:
 a folder of plain markdown files holding your facts, your voice, and your
 recorded verdicts. The tool ships with a demo founder installed so it works
-the minute you clone it.
+the minute you install it.
 
 ## Install
 
 ```
-git clone https://github.com/mugen-00/mugen-cmo.git
-cd mugen-cmo
-python3 -m venv .venv && .venv/bin/pip install -e .
-cp .env.example .env   # add your Anthropic API key
+pip install mugen-cmo        # or: uv tool install mugen-cmo / pipx install mugen-cmo
+mugen-cmo home               # creates ~/.mugen-cmo with the demo founder, prints the path
 ```
 
-Or with uv: `uv venv && uv pip install -e .`
+Put your Anthropic API key in `~/.mugen-cmo/.env` (`ANTHROPIC_API_KEY=sk-ant-...`;
+`.env.example` is already there). Get one at https://console.anthropic.com.
+Every model call runs on your key, from your machine. A typical draft or
+review costs a few cents; there is no server, no account, and no telemetry.
 
-You need an Anthropic API key from https://console.anthropic.com. Every model
-call runs on your key, from your machine. A typical draft or review costs a
-few cents; there is no server, no account, and no telemetry.
+Want the brain somewhere else? Set `MUGEN_CMO_HOME=/path/to/dir`, or run the
+commands from inside any directory that already holds a `knowledge/` folder.
+
+Hacking on the engine itself:
+
+```
+git clone https://github.com/mugen-00/mugen-cmo.git
+cd mugen-cmo
+python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+cp .env.example .env
+```
+
+From a checkout, the checkout is the workspace.
 
 ## First five minutes
 
 ```
+cd "$(mugen-cmo home)"
 mugen-cmo review knowledge/style-examples/linkedin/med-long.md   # watch the editor judge
 mugen-cmo taste predict <any draft.md>                           # watch the taste sim call it
 mugen-cmo chat                                                   # talk strategy with the CMO

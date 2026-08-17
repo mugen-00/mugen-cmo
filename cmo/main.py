@@ -83,7 +83,7 @@ def init():
 
     Writes your answers into knowledge/canonical-facts.md (and optionally
     your taste rules and LinkedIn style examples). Run this once after
-    cloning; edit the files by hand any time after.
+    installing; edit the files by hand any time after.
     """
     from cmo.onboarding import run_init
 
