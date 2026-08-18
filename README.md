@@ -12,6 +12,10 @@ a folder of plain markdown files holding your facts, your voice, and your
 recorded verdicts. The tool ships with a demo founder installed so it works
 the minute you install it.
 
+![mugen-cmo dashboard: knowledge base growth, replies per day vs target, impressions, taste sim verdicts and hit rate](https://raw.githubusercontent.com/mugen-00/mugen-cmo/master/assets/dashboard.png)
+
+*`mugen-cmo dashboard` on the author's own brain after a month: 1,163 insights, 139 recorded verdicts, all generated locally from local data.*
+
 ## Install
 
 ```
@@ -140,6 +144,14 @@ No. It is an independent open-source project by
 [@joseph_mugen](https://x.com/joseph_mugen). It is not related to Honda's
 Mugen brand, the M.U.G.E.N game engine, Mugen Finance, or Dentsu's "∞AI
 (Mugen AI)" platform.
+
+### Can I pay someone to set it up with my taste?
+
+Yes. The author installs it, runs the taste interview with you, and tunes the
+rubric and canonical facts to your account, so the first drafts come out in
+your voice instead of the demo founder's. Small number of slots at a time.
+DM [@joseph_mugen](https://x.com/joseph_mugen) on X or open a GitHub issue
+titled "setup" and you'll get a reply with scope and price.
 
 ### Can I try part of it without installing anything?
 
